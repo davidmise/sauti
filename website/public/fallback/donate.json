@@ -1,0 +1,12 @@
+{
+  "title": "Donate - Sauti Yetu Foundation",
+  "bodyHtml": "<header class=\"header-background\"><h1>Support Our Mission</h1></header><section class=\"donate-section\"><div class=\"heading\"><h1>Make a Difference Today</h1><p>Your donation helps us support people with special needs and create a more inclusive society.</p></div><div class=\"donate-options\"><div class=\"donate-card\"><h3>Monthly Donation</h3><p>Support our ongoing programs with a monthly contribution</p><button class=\"donate-btn\">Donate Monthly</button></div><div class=\"donate-card\"><h3>One-Time Donation</h3><p>Make a single contribution to support our mission</p><button class=\"donate-btn\">Donate Now</button></div><div class=\"donate-card\"><h3>Sponsor a Child</h3><p>Directly support a child with special needs</p><button class=\"donate-btn\">Sponsor</button></div></div></section>",
+  "images": [
+    "/Sauti-Yetu-main/sylogo1.png"
+  ],
+  "meta": {
+    "description": "Donate to Sauti Yetu Foundation and help us support people with special needs in Tanzania.",
+    "keywords": "donate, support, special needs, charity, Tanzania",
+    "author": "Sauti Yetu Foundation"
+  }
+}

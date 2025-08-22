@@ -1,0 +1,20 @@
+{
+  "title": "Gallery - Sauti Yetu Foundation",
+  "bodyHtml": "<header class=\"header-background\"><h1>Our Gallery</h1></header><section class=\"gallery-section\"><div class=\"heading\"><h1>See Our Work in Action</h1></div><div class=\"gallery-grid\"><div class=\"gallery-item\"><img src=\"/Sauti-Yetu-main/Gallery/1.jpg\" alt=\"Gallery Image 1\" class=\"gallery-img\" data-lightbox=\"gallery\"></div><div class=\"gallery-item\"><img src=\"/Sauti-Yetu-main/Gallery/2.jpg\" alt=\"Gallery Image 2\" class=\"gallery-img\" data-lightbox=\"gallery\"></div><div class=\"gallery-item\"><img src=\"/Sauti-Yetu-main/Gallery/3.jpg\" alt=\"Gallery Image 3\" class=\"gallery-img\" data-lightbox=\"gallery\"></div><div class=\"gallery-item\"><img src=\"/Sauti-Yetu-main/Gallery/4.webp\" alt=\"Gallery Image 4\" class=\"gallery-img\" data-lightbox=\"gallery\"></div><div class=\"gallery-item\"><img src=\"/Sauti-Yetu-main/Gallery/6.jpg\" alt=\"Gallery Image 6\" class=\"gallery-img\" data-lightbox=\"gallery\"></div><div class=\"gallery-item\"><img src=\"/Sauti-Yetu-main/Gallery/7.jpg\" alt=\"Gallery Image 7\" class=\"gallery-img\" data-lightbox=\"gallery\"></div></div></section>",
+  "images": [
+    "/Sauti-Yetu-main/Gallery/1.jpg",
+    "/Sauti-Yetu-main/Gallery/2.jpg",
+    "/Sauti-Yetu-main/Gallery/3.jpg",
+    "/Sauti-Yetu-main/Gallery/4.webp",
+    "/Sauti-Yetu-main/Gallery/6.jpg",
+    "/Sauti-Yetu-main/Gallery/7.jpg",
+    "/Sauti-Yetu-main/Gallery/8.JPG",
+    "/Sauti-Yetu-main/Gallery/9.jpg",
+    "/Sauti-Yetu-main/Gallery/10.jpg"
+  ],
+  "meta": {
+    "description": "View our gallery showcasing the work and impact of Sauti Yetu Foundation.",
+    "keywords": "gallery, photos, work, impact, special needs, Tanzania",
+    "author": "Sauti Yetu Foundation"
+  }
+}

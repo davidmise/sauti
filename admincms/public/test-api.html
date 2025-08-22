@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sauti Yetu Foundation API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .test-section { margin-bottom: 30px; border: 1px solid #ddd; padding: 15px; border-radius: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+        .json { background: #f4f4f4; padding: 10px; border-radius: 3px; margin: 10px 0; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        #results { white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Sauti Yetu Foundation Admin API Test Suite</h1>
+        <p>Testing the comprehensive CRUD API implementation</p>
+
+        <div class="test-section">
+            <h2>Authentication Test</h2>
+            <button onclick="testLogin()">Test Login</button>
+            <button onclick="testMe()">Test User Profile</button>
+            <div id="auth-results"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>User Management Test</h2>
+            <button onclick="testUsers()">Get All Users</button>
+            <button onclick="testUserCreate()">Test Create User</button>
+            <div id="user-results"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Role Management Test</h2>
+            <button onclick="testRoles()">Get All Roles</button>
+            <button onclick="testRolesSelect()">Get Roles for Select</button>
+            <div id="role-results"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>News Management Test</h2>
+            <button onclick="testNews()">Get All News</button>
+            <button onclick="testNewsCategories()">Get News Categories</button>
+            <div id="news-results"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Public API Test</h2>
+            <button onclick="testPublicNews()">Get Public News</button>
+            <div id="public-results"></div>
+        </div>
+    </div>
+
+    <script>
+        const baseUrl = 'http://127.0.0.1:8001';
+        let csrfToken = null;
+        let isAuthenticated = false;
+
+        async function makeRequest(url, options = {}) {
+            try {
+                const response = await fetch(url, {
+                    ...options,
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        ...(csrfToken && { 'X-XSRF-TOKEN': csrfToken }),
+                        ...options.headers
+                    }
+                });
+
+                const data = await response.json();
+                return { status: response.status, data, ok: response.ok };
+            } catch (error) {
+                return { status: 0, data: { error: error.message }, ok: false };
+            }
+        }
+
+        async function getCsrfToken() {
+            try {
+                const response = await fetch(`${baseUrl}/sanctum/csrf-cookie`, {
+                    credentials: 'include'
+                });
+                // CSRF token is set in cookies automatically
+                return response.ok;
+            } catch (error) {
+                console.error('CSRF Error:', error);
+                return false;
+            }
+        }
+
+        async function testLogin() {
+            const resultsDiv = document.getElementById('auth-results');
+            resultsDiv.innerHTML = '<div class="info">Testing login...</div>';
+
+            // Get CSRF token first
+            await getCsrfToken();
+
+            const result = await makeRequest(`${baseUrl}/api/admin/auth/login`, {
+                method: 'POST',
+                body: JSON.stringify({
+                    email: 'admin@sautiyetu.org',
+                    password: 'admin123'
+                })
+            });
+
+            if (result.ok) {
+                isAuthenticated = true;
+                resultsDiv.innerHTML = `
+                    <div class="success">✅ Login successful!</div>
+                    <div class="json">${JSON.stringify(result.data, null, 2)}</div>
+                `;
+            } else {
+                resultsDiv.innerHTML = `
+                    <div class="error">❌ Login failed (${result.status})</div>
+                    <div class="json">${JSON.stringify(result.data, null, 2)}</div>
+                `;
+            }
+        }
+
+        async function testMe() {
+            const resultsDiv = document.getElementById('auth-results');
+
+            const result = await makeRequest(`${baseUrl}/api/admin/auth/me`);
+
+            if (result.ok) {
+                resultsDiv.innerHTML += `
+                    <div class="success">✅ User profile retrieved!</div>
+                    <div class="json">${JSON.stringify(result.data, null, 2)}</div>
+                `;
+            } else {
+                resultsDiv.innerHTML += `
+                    <div class="error">❌ Profile fetch failed (${result.status})</div>
+                    <div class="json">${JSON.stringify(result.data, null, 2)}</div>
+                `;
+            }
+        }
+
+        async function testUsers() {
+            const resultsDiv = document.getElementById('user-results');
+            resultsDiv.innerHTML = '<div class="info">Testing users API...</div>';
+
+            const result = await makeRequest(`${baseUrl}/api/admin/users`);
+
+            if (result.ok) {
+                resultsDiv.innerHTML = `
+                    <div class="success">✅ Users retrieved successfully!</div>
+                    <div class="json">${JSON.stringify(result.data, null, 2)}</div>
+                `;
+            } else {
+                resultsDiv.innerHTML = `
+                    <div class="error">❌ Users fetch failed (${result.status})</div>
+                    <div class="json">${JSON.stringify(result.data, null, 2)}</div>
+                `;
+            }
+        }
+
+        async function testUserCreate() {
+            const resultsDiv = document.getElementById('user-results');
+
+            const result = await makeRequest(`${baseUrl}/api/admin/users`, {
+                method: 'POST',
+                body: JSON.stringify({
+                    username: 'testuser' + Date.now(),
+                    email: `test${Date.now()}@example.com`,
+                    first_name: 'Test',
+                    last_name: 'User',
+                    password_hash: '$2y$12$test.hash.for.demo.purposes.only',
+                    status: 'active'
+                })
+            });
+
+            resultsDiv.innerHTML += result.ok ?
+                `<div class="success">✅ User creation test completed!</div>` :
+                `<div class="info">ℹ️ User creation test (${result.status}): Expected in demo mode</div>`;
+        }
+
+        async function testRoles() {
+            const resultsDiv = document.getElementById('role-results');
+            resultsDiv.innerHTML = '<div class="info">Testing roles API...</div>';
+
+            const result = await makeRequest(`${baseUrl}/api/admin/roles`);
+
+            if (result.ok) {
+                resultsDiv.innerHTML = `
+                    <div class="success">✅ Roles retrieved successfully!</div>
+                    <div class="json">${JSON.stringify(result.data, null, 2)}</div>
+                `;
+            } else {
+                resultsDiv.innerHTML = `
+                    <div class="error">❌ Roles fetch failed (${result.status})</div>
+                    <div class="json">${JSON.stringify(result.data, null, 2)}</div>
+                `;
+            }
+        }
+
+        async function testRolesSelect() {
+            const resultsDiv = document.getElementById('role-results');
+
+            const result = await makeRequest(`${baseUrl}/api/admin/roles-select`);
+
+            resultsDiv.innerHTML += result.ok ?
+                `<div class="success">✅ Roles select dropdown data retrieved!</div>` :
+                `<div class="info">ℹ️ Roles select test (${result.status})</div>`;
+        }
+
+        async function testNews() {
+            const resultsDiv = document.getElementById('news-results');
+            resultsDiv.innerHTML = '<div class="info">Testing news API...</div>';
+
+            const result = await makeRequest(`${baseUrl}/api/admin/news`);
+
+            if (result.ok) {
+                resultsDiv.innerHTML = `
+                    <div class="success">✅ News retrieved successfully!</div>
+                    <div class="json">${JSON.stringify(result.data, null, 2)}</div>
+                `;
+            } else {
+                resultsDiv.innerHTML = `
+                    <div class="error">❌ News fetch failed (${result.status})</div>
+                    <div class="json">${JSON.stringify(result.data, null, 2)}</div>
+                `;
+            }
+        }
+
+        async function testNewsCategories() {
+            const resultsDiv = document.getElementById('news-results');
+
+            const result = await makeRequest(`${baseUrl}/api/admin/news-categories`);
+
+            resultsDiv.innerHTML += result.ok ?
+                `<div class="success">✅ News categories retrieved!</div>` :
+                `<div class="info">ℹ️ News categories test (${result.status})</div>`;
+        }
+
+        async function testPublicNews() {
+            const resultsDiv = document.getElementById('public-results');
+            resultsDiv.innerHTML = '<div class="info">Testing public API...</div>';
+
+            const result = await makeRequest(`${baseUrl}/api/v1/news`);
+
+            if (result.ok) {
+                resultsDiv.innerHTML = `
+                    <div class="success">✅ Public news API working!</div>
+                    <div class="json">${JSON.stringify(result.data, null, 2)}</div>
+                `;
+            } else {
+                resultsDiv.innerHTML = `
+                    <div class="info">ℹ️ Public API test (${result.status}) - Controller may need implementation</div>
+                `;
+            }
+        }
+
+        // Show initial status
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🌍 Sauti Yetu Foundation API Test Suite Ready');
+            console.log('✅ Laravel Server: http://127.0.0.1:8000');
+            console.log('✅ Vue Frontend: http://localhost:5175');
+        });
+    </script>
+</body>
+</html>

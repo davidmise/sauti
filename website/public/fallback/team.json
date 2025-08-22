@@ -1,0 +1,19 @@
+{
+  "title": "Our Team - Sauti Yetu Foundation",
+  "bodyHtml": "<header class=\"header-background\"><h1>Meet Our Team</h1></header><section class=\"team-section\"><div class=\"heading\"><h1>Our Dedicated Team</h1></div><div class=\"team-grid\"><div class=\"team-member\"><img src=\"/Sauti-Yetu-main/director1.jpg\" alt=\"Team Member\" class=\"team-img\"><div class=\"member-info\"><h3>Abdallah Bakari</h3><p>Executive Director</p></div></div><div class=\"team-member\"><img src=\"/Sauti-Yetu-main/BEHASNAT MUSSA.jpg\" alt=\"Team Member\" class=\"team-img\"><div class=\"member-info\"><h3>Behasnat Mussa</h3><p>Program Manager</p></div></div><div class=\"team-member\"><img src=\"/Sauti-Yetu-main/Brent mwenezi Charles.jpg\" alt=\"Team Member\" class=\"team-img\"><div class=\"member-info\"><h3>Brent Mwenezi Charles</h3><p>Field Coordinator</p></div></div><div class=\"team-member\"><img src=\"/Sauti-Yetu-main/Imman Hussein.jpg\" alt=\"Team Member\" class=\"team-img\"><div class=\"member-info\"><h3>Imman Hussein</h3><p>Community Liaison</p></div></div><div class=\"team-member\"><img src=\"/Sauti-Yetu-main/Mathew Kiondo.jpg\" alt=\"Team Member\" class=\"team-img\"><div class=\"member-info\"><h3>Mathew Kiondo</h3><p>Education Specialist</p></div></div><div class=\"team-member\"><img src=\"/Sauti-Yetu-main/RAPHAEL  MABULA  PHILIPO.jpg\" alt=\"Team Member\" class=\"team-img\"><div class=\"member-info\"><h3>Raphael Mabula Philipo</h3><p>Health Coordinator</p></div></div></div></section>",
+  "images": [
+    "/Sauti-Yetu-main/director1.jpg",
+    "/Sauti-Yetu-main/BEHASNAT MUSSA.jpg",
+    "/Sauti-Yetu-main/Brent mwenezi Charles.jpg",
+    "/Sauti-Yetu-main/Imman Hussein.jpg",
+    "/Sauti-Yetu-main/Mathew Kiondo.jpg",
+    "/Sauti-Yetu-main/RAPHAEL  MABULA  PHILIPO.jpg",
+    "/Sauti-Yetu-main/Tatu Hussein Mwangu.jpg",
+    "/Sauti-Yetu-main/MUSSA RAMADHAN.png"
+  ],
+  "meta": {
+    "description": "Meet our dedicated team at Sauti Yetu Foundation working to support people with special needs.",
+    "keywords": "team, staff, foundation, special needs, Tanzania",
+    "author": "Sauti Yetu Foundation"
+  }
+}

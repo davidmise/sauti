@@ -1,0 +1,10 @@
+{
+  "title": "Contact Us - Sauti Yetu Foundation",
+  "bodyHtml": "<header class=\"header-background\"><h1>Contact Us</h1></header><section id=\"Contact-Us\" class=\"m-contact\"><div class=\"hidden-on-desktop\"><div class=\"contact\"><h1>Feel free to contact And reach us!</h1><p>We would love to hear from you. Feel free to reach out using the details below.</p></div><div class=\"m-container\"><form action=\"https://formspree.io/f/mqaagvap\" method=\"POST\"><div class=\"ContactForm\"><h2>Send a Message</h2><div class=\"formBox\"><div class=\"inputBox w50\"><input type=\"text\" name=\"first_name\" required><span>First Name</span></div><div class=\"inputBox w50\"><input type=\"text\" name=\"last_name\" required><span>Last Name</span></div><div class=\"inputBox w50\"><input type=\"email\" name=\"email\" required><span>Email Address</span></div><div class=\"inputBox w50\"><input type=\"tel\" name=\"phone\" required><span>Mobile Number</span></div><div class=\"inputBox w100\"><textarea name=\"message\" required></textarea><span>Write Your Message Here...</span></div><div class=\"inputBox w100\"><input type=\"submit\" value=\"Send\"></div></div></div></form></div></div></section><div class=\"Map\"><iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126933.91310196498!2d35.69074685080568!3d-6.172941265081298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x184de55feeaa7ec9%3A0x8040bf1262e19cee!2sDodoma!5e0!3m2!1sen!2stz!4v1746103100105!5m2!1sen!2stz\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe></div>",
+  "images": ["/Sauti-Yetu-main/sylogo1.png"],
+  "meta": {
+    "description": "Contact Sauti Yetu Foundation - Get in touch with us for support, inquiries, or to join our mission.",
+    "keywords": "contact, Sauti Yetu, foundation, special needs, Tanzania",
+    "author": "Sauti Yetu Foundation"
+  }
+}

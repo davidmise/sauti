@@ -1,0 +1,310 @@
+/* Custom Admin Styles for Sauti Yetu Foundation */
+
+/* Fixed Header and Sidebar Styles */
+body[data-header-position="fixed"] .nav-header {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+body[data-sidebar-position="fixed"] .nk-sidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1025;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #fff;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.08);
+}
+
+/* Adjust main content when header and sidebar are fixed */
+body[data-header-position="fixed"][data-sidebar-position="fixed"] .content-body {
+    margin-left: 240px;
+    margin-top: 80px;
+    padding: 20px;
+    min-height: calc(100vh - 80px);
+}
+
+/* Header adjustments when fixed */
+body[data-header-position="fixed"] .header {
+    position: fixed !important;
+    top: 80px;
+    left: 240px;
+    right: 0;
+    z-index: 1020;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 15px 25px;
+}
+
+/* Sidebar navigation scrolling */
+body[data-sidebar-position="fixed"] .nk-sidebar .nk-nav-scroll {
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-top: 80px;
+}
+
+/* Sidebar scrollbar styling */
+body[data-sidebar-position="fixed"] .nk-sidebar .nk-nav-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+
+body[data-sidebar-position="fixed"] .nk-sidebar .nk-nav-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body[data-sidebar-position="fixed"] .nk-sidebar .nk-nav-scroll::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+body[data-sidebar-position="fixed"] .nk-sidebar .nk-nav-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive adjustments for fixed layout */
+@media (max-width: 768px) {
+    body[data-header-position="fixed"][data-sidebar-position="fixed"] .content-body {
+        margin-left: 0;
+        margin-top: 80px;
+    }
+    
+    body[data-header-position="fixed"] .header {
+        left: 0;
+    }
+    
+    body[data-sidebar-position="fixed"] .nk-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    body[data-sidebar-position="fixed"] .nk-sidebar.show {
+        transform: translateX(0);
+    }
+}
+
+/* Ensure footer stays at bottom with fixed layout */
+body[data-header-position="fixed"][data-sidebar-position="fixed"] .footer {
+    margin-left: 240px;
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    body[data-header-position="fixed"][data-sidebar-position="fixed"] .footer {
+        margin-left: 0;
+    }
+}
+
+/* Timeline Styles */
+.timeline-with-icons {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.timeline-item {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.timeline-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.timeline-icon {
+    width: 30px;
+    height: 30px;
+    background: #f8f9fa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.timeline-content {
+    flex: 1;
+}
+
+.timeline-title {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.timeline-text {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+/* Content Stats Styles */
+.content-stats {
+    margin-top: 1rem;
+}
+
+.stat-item {
+    transition: background-color 0.2s;
+}
+
+.stat-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Quick Actions Styles */
+.quick-actions .btn {
+    font-size: 13px;
+    padding: 8px 12px;
+}
+
+/* Custom Card Gradients */
+.gradient-5 {
+    background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+}
+
+.gradient-6 {
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+}
+
+.gradient-7 {
+    background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.gradient-8 {
+    background: linear-gradient(45deg, #43e97b 0%, #38f9d7 100%);
+}
+
+/* Widget Stats Custom Styles */
+.widget-stat .media .media-body h3 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.widget-stat .progress {
+    height: 4px;
+}
+
+/* Dashboard Cards Hover Effects */
+.card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Navigation Active State */
+.metismenu li.active > a {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .timeline-with-icons {
+        max-height: 300px;
+    }
+    
+    .widget-stat .media .media-body h3 {
+        font-size: 20px;
+    }
+    
+    .card-title {
+        font-size: 18px;
+    }
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Alert Styles */
+.alert-custom {
+    border-radius: 8px;
+    border: none;
+    font-weight: 500;
+}
+
+.alert-custom.alert-success {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+}
+
+.alert-custom.alert-info {
+    background: linear-gradient(45deg, #17a2b8, #6f42c1);
+    color: white;
+}
+
+/* Table Responsive Adjustments */
+.table-responsive {
+    border-radius: 8px;
+}
+
+.table th {
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Button Customizations */
+.btn-outline-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0,123,255,0.25);
+}
+
+/* Chart Container */
+#contentChart {
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+/* Print Styles */
+@media print {
+    .nav-header,
+    .header,
+    .nk-sidebar,
+    .footer,
+    .breadcrumb {
+        display: none !important;
+    }
+    
+    .content-body {
+        margin-left: 0 !important;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+}

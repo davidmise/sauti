@@ -1,0 +1,14 @@
+{
+  "title": "Programs - Sauti Yetu Foundation",
+  "bodyHtml": "<header class=\"header-background\"><h1>Our Programs</h1></header><section class=\"programs-section\"><div class=\"heading\"><h1>Empowering Through Programs</h1></div><div class=\"programs-grid\"><div class=\"program-card\"><h3>Educational Support</h3><p>Providing educational opportunities and support for children with special needs, ensuring inclusive learning environments.</p></div><div class=\"program-card\"><h3>Health & Wellness</h3><p>Comprehensive health and wellness programs to improve the physical and mental well-being of people with disabilities.</p></div><div class=\"program-card\"><h3>Community Advocacy</h3><p>Raising awareness and advocating for the rights of people with special needs in our communities.</p></div><div class=\"program-card\"><h3>Vocational Training</h3><p>Skills development and vocational training programs to promote independence and self-reliance.</p></div><div class=\"program-card\"><h3>Family Support</h3><p>Supporting families of individuals with special needs through counseling, resources, and community connections.</p></div><div class=\"program-card\"><h3>Violence Prevention</h3><p>Programs focused on preventing violence against children and women with special needs and providing support to survivors.</p></div></div></section>",
+  "images": [
+    "/Sauti-Yetu-main/teach.jpg",
+    "/Sauti-Yetu-main/smile.jpg",
+    "/Sauti-Yetu-main/sylogo1.png"
+  ],
+  "meta": {
+    "description": "Learn about our programs supporting people with special needs through education, health, advocacy, and community engagement.",
+    "keywords": "programs, education, health, advocacy, special needs, Tanzania",
+    "author": "Sauti Yetu Foundation"
+  }
+}

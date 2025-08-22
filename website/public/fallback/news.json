@@ -1,0 +1,15 @@
+{
+  "title": "News - Sauti Yetu Foundation",
+  "bodyHtml": "<header class=\"header-background\"><h1>Latest News & Updates</h1></header><section class=\"news-section\"><div class=\"heading\"><h1>Stay Updated</h1></div><div class=\"news-grid\"><article class=\"news-card\"><img src=\"/Sauti-Yetu-main/blog1.jpg\" alt=\"News 1\" class=\"news-img\"><div class=\"news-content\"><h3>Supporting Special Needs Education</h3><p>Our latest initiative focuses on improving educational opportunities for children with special needs...</p><a href=\"#\" class=\"read-more\">Read More</a></div></article><article class=\"news-card\"><img src=\"/Sauti-Yetu-main/blog2.jpg\" alt=\"News 2\" class=\"news-img\"><div class=\"news-content\"><h3>Community Outreach Program</h3><p>We've launched a new community outreach program to raise awareness about disability rights...</p><a href=\"#\" class=\"read-more\">Read More</a></div></article><article class=\"news-card\"><img src=\"/Sauti-Yetu-main/blog3.jpg\" alt=\"News 3\" class=\"news-img\"><div class=\"news-content\"><h3>Health and Wellness Initiative</h3><p>Our health and wellness program helps individuals with disabilities lead healthier lives...</p><a href=\"#\" class=\"read-more\">Read More</a></div></article></div></section>",
+  "images": [
+    "/Sauti-Yetu-main/blog1.jpg",
+    "/Sauti-Yetu-main/blog2.jpg",
+    "/Sauti-Yetu-main/blog3.jpg",
+    "/Sauti-Yetu-main/sylogo1.png"
+  ],
+  "meta": {
+    "description": "Latest news and updates from Sauti Yetu Foundation about our programs and initiatives.",
+    "keywords": "news, updates, programs, special needs, initiatives, Tanzania",
+    "author": "Sauti Yetu Foundation"
+  }
+}
